@@ -1,0 +1,160 @@
+/* ======== RESET ======== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+/* ======== GENERAL ======== */
+body {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 30px;
+    color: #333;
+}
+
+/* ======== CONTAINER ======== */
+.container {
+    background: #fff;
+    width: 90%;
+    max-width: 850px;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.12);
+    animation: fadeIn .4s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.container h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #4b5aea;
+}
+
+/* ======== MODE SELECT ======== */
+.mode-selector {
+    display: flex;
+    justify-content: space-around;
+    background: #f3f4ff;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.mode-selector label {
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* ======== INPUT SECTION ======== */
+.input-section {
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+#expression {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #a3b0ff;
+    border-radius: 6px;
+    margin: 8px 0;
+    font-size: 1rem;
+}
+
+button {
+    background: #6a74ff;
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    cursor: pointer;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #4b58ff;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+/* ======== RESULTS ======== */
+.result, .procedure {
+    background: #eef0ff;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    white-space: pre-wrap;
+}
+
+.result h3, .procedure h3 {
+    color: #5c54ff;
+    margin-bottom: 8px;
+}
+
+.hidden {
+    display: none;
+}
+
+.error {
+    background: #ffdddd;
+    border: 1px solid #ff4d4d;
+    color: #c20000;
+}
+
+/* ======== HISTORY ======== */
+.history-section {
+    margin-top: 20px;
+}
+
+.history-section h2 {
+    margin-bottom: 10px;
+    font-size: 1.25rem;
+}
+
+#clear-history {
+    background: #f44336;
+    margin-bottom: 10px;
+}
+
+#clear-history:hover {
+    background: #c62828;
+}
+
+.history {
+    border: 1px solid #ddd;
+    padding: 15px;
+    border-radius: 8px;
+    background: #fafafa;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.history-item {
+    border-bottom: 1px solid #ddd;
+    padding: 8px 0;
+}
+
+.history-item:last-child {
+    border-bottom: none;
+}
+
+.expression {
+    font-weight: bold;
+    color: #3a39d1;
+}
+
+.timestamp {
+    font-size: 0.8rem;
+    color: #888;
+}

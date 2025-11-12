@@ -3,156 +3,209 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Buscador de Palabras</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Calculadora de Operaciones Múltiples</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* ======== RESET ======== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+/* ======== GENERAL ======== */
+body {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 30px;
+    color: #333;
+}
+
+/* ======== CONTAINER ======== */
+.container {
+    background: #fff;
+    width: 90%;
+    max-width: 850px;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.12);
+    animation: fadeIn .4s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.container h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #4b5aea;
+}
+
+/* ======== MODE SELECT ======== */
+.mode-selector {
+    display: flex;
+    justify-content: space-around;
+    background: #f3f4ff;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.mode-selector label {
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* ======== INPUT SECTION ======== */
+.input-section {
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+#expression {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #a3b0ff;
+    border-radius: 6px;
+    margin: 8px 0;
+    font-size: 1rem;
+}
+
+button {
+    background: #6a74ff;
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    cursor: pointer;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #4b58ff;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+/* ======== RESULTS ======== */
+.result, .procedure {
+    background: #eef0ff;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    white-space: pre-wrap;
+}
+
+.result h3, .procedure h3 {
+    color: #5c54ff;
+    margin-bottom: 8px;
+}
+
+.hidden {
+    display: none;
+}
+
+.error {
+    background: #ffdddd;
+    border: 1px solid #ff4d4d;
+    color: #c20000;
+}
+
+/* ======== HISTORY ======== */
+.history-section {
+    margin-top: 20px;
+}
+
+.history-section h2 {
+    margin-bottom: 10px;
+    font-size: 1.25rem;
+}
+
+#clear-history {
+    background: #f44336;
+    margin-bottom: 10px;
+}
+
+#clear-history:hover {
+    background: #c62828;
+}
+
+.history {
+    border: 1px solid #ddd;
+    padding: 15px;
+    border-radius: 8px;
+    background: #fafafa;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.history-item {
+    border-bottom: 1px solid #ddd;
+    padding: 8px 0;
+}
+
+.history-item:last-child {
+    border-bottom: none;
+}
+
+.expression {
+    font-weight: bold;
+    color: #3a39d1;
+}
+
+.timestamp {
+    font-size: 0.8rem;
+    color: #888;
+}
+
+    </style>
 </head>
-<style>
-    * {
-        box-sizing: border-box;
-    }
-
-    body {
-        margin: 0;
-        font-family: 'Poppins', sans-serif;
-        background: radial-gradient(circle at top left, #0f2027, #203a43, #2c5364);
-        color: #f5f5f5;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        height: 100vh;
-    }
-
-    .container {
-        background: rgba(255, 255, 255, 0.05);
-        backdrop-filter: blur(12px);
-        border: 1px solid rgba(255, 255, 255, 0.15);
-        border-radius: 20px;
-        width: 90%;
-        max-width: 750px;
-        padding: 30px 40px;
-        box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
-    }
-
-    h1 {
-        text-align: center;
-        font-size: 2rem;
-        color: #00e5ff;
-        margin-bottom: 20px;
-        letter-spacing: 1px;
-        text-shadow: 0 0 8px #00e5ff;
-    }
-
-    .input-area textarea {
-        width: 100%;
-        height: 180px;
-        padding: 12px;
-        font-size: 16px;
-        border-radius: 10px;
-        border: none;
-        outline: none;
-        resize: vertical;
-        background: rgba(255, 255, 255, 0.1);
-        color: #fff;
-        transition: box-shadow 0.3s ease;
-    }
-
-    .input-area textarea:focus {
-        box-shadow: 0 0 10px #00e5ff;
-    }
-
-    .search-area {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 12px;
-        margin-top: 25px;
-    }
-
-    .search-area input {
-        width: 70%;
-        padding: 12px;
-        border-radius: 10px;
-        border: none;
-        outline: none;
-        font-size: 16px;
-        background: rgba(255, 255, 255, 0.1);
-        color: #fff;
-        transition: 0.3s;
-    }
-
-    .search-area input:focus {
-        box-shadow: 0 0 8px #00e5ff;
-    }
-
-    .search-area button {
-        padding: 12px 20px;
-        border: none;
-        border-radius: 10px;
-        background: linear-gradient(135deg, #00e5ff, #00b4d8);
-        color: #0f2027;
-        font-weight: bold;
-        font-size: 15px;
-        cursor: pointer;
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .search-area button:hover {
-        transform: scale(1.05);
-        box-shadow: 0 0 12px #00e5ff;
-    }
-
-    .contador {
-        text-align: center;
-        font-size: 18px;
-        margin-top: 20px;
-        color: #b2ebf2;
-        font-weight: 500;
-    }
-
-    .resultado {
-        margin-top: 25px;
-        padding: 15px;
-        border-radius: 12px;
-        min-height: 100px;
-        font-size: 16px;
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(255, 255, 255, 0.15);
-        color: #e0f7fa;
-        white-space: pre-wrap;
-        transition: box-shadow 0.3s ease;
-    }
-
-    .resultado:hover {
-        box-shadow: 0 0 10px #00e5ff;
-    }
-
-    .highlight {
-        background-color: #00e5ff;
-        color: #0f2027;
-        font-weight: bold;
-        border-radius: 4px;
-        padding: 1px 3px;
-    }
-
-</style>
 <body>
     <div class="container">
-        <h1>Buscador de Palabras</h1>
-
-        <div class="input-area">
-            <textarea id="texto" placeholder="Escribe o pega tu texto aquí..."></textarea>
+        <h1>Calculadora de Operaciones</h1>
+        
+        <div class="mode-selector">
+            <label>
+                <input type="radio" name="mode" value="triple" checked>
+                Triple
+            </label>
+            <label>
+                <input type="radio" name="mode" value="cuadruple">
+                Cuádruple
+            </label>
+            <label>
+                <input type="radio" name="mode" value="ambos">
+                Ambos
+            </label>
         </div>
 
-        <div class="search-area">
-            <input type="text" id="busqueda" placeholder="Palabra a buscar...">
-            <button id="btnBuscar">Buscar</button>
+        <div class="input-section">
+            <label for="expression">Ingresa tu operación:</label>
+            <input type="text" id="expression" placeholder="Ej: 2 + 3 * 4">
+            <small class="hint">Operadores permitidos: +, -, *, /, (, )</small>
+            <button id="calculate">Calcular</button>
         </div>
 
-        <p class="contador">Coincidencias encontradas: <span id="contador">0</span></p>
+        <div id="result" class="result hidden"></div>
+        <div id="procedure" class="procedure hidden"></div>
 
-        <div id="resultado" class="resultado"></div>
+        <div class="history-section">
+            <h2>Historial</h2>
+            <button id="clear-history">Limpiar Historial</button>
+            <div id="history" class="history"></div>
+        </div>
     </div>
 
-    <script src="dist/bundle.js"></script>  
+    <script src="dist/bundle.js"></script>
 </body>
 </html>
